@@ -64,7 +64,7 @@ export const createQuote = [
                 quote,
                 author,
                 user: req.userId,
-                image: req.file ? `/uploads/quotes/${req.file.filename}` : null
+                image: req.file ? `/uploads/${req.file.filename}` : null
             });
 
             res.status(201).json(savedQuote);
@@ -96,7 +96,7 @@ export const updateQuote = [
             const previousImage = quote.image;
             quote.set(req.body);
             if (req.file) {
-                quote.image = `/uploads/quotes/${req.file.filename}`;
+                quote.image = `/uploads/${req.file.filename}`;
             }
 
             const updatedQuote = await quote.save();

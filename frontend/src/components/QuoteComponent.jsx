@@ -36,7 +36,7 @@ const QuoteComponent = ({ dark, user, blockQuote, loading, error, onQuoteUpdated
     // Dacă imaginea citatului nu se încarcă, reținem care a eșuat și afișăm imaginea implicită
     const [failedImage, setFailedImage] = useState(null);
     const hasImage = blockQuote?.image && blockQuote.image !== failedImage;
-    const imageUrl = `${API_URL}${hasImage ? blockQuote.image : '/uploads/quotes/default.jpg'}`;
+    const imageUrl = `${API_URL}${hasImage ? blockQuote.image : '/uploads/default.jpg'}`;
 
     // Eliberează URL-ul de previzualizare când se schimbă sau când componenta dispare
     useEffect(() => {

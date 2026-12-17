@@ -2,7 +2,7 @@ import express from "express";
 import { getQuotes, createQuote, updateQuote, deleteQuote, getQuote } from "../controllers/quote.controller.js";
 import multer from "multer";
 import { requireAuth } from "../middleware/auth.middleware.js";
-import { quoteImagesDir, backendUploadsDir } from "../config/uploads.js";
+import { uploadsDir } from "../config/uploads.js";
 
 const quoteRoutes = express.Router();
 
@@ -17,7 +17,7 @@ const IMAGE_EXTENSIONS = {
 };
 
 const storage = multer.diskStorage({
-    destination: quoteImagesDir,
+    destination: uploadsDir,
     filename: (req, file, cb) => {
         const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1E9);
         cb(null, file.fieldname + "-" + uniqueSuffix + IMAGE_EXTENSIONS[file.mimetype]);
@@ -40,12 +40,6 @@ const upload = multer({
         fileSize: 1024 * 1024 * 5 // 5 MB
     },
     fileFilter: fileFilter
-});
-
-// GET a file from backend/uploads
-quoteRoutes.get("/files/:filename", (req, res) => {
-    // `root` împiedică ieșirea din director prin "../"
-    res.sendFile(req.params.filename, { root: backendUploadsDir });
 });
 
 // GET all quotes
