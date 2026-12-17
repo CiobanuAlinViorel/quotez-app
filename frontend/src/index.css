@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+:root {
+  --primary-color: #1A365D;
+  --secondary-color: #4ECDC4;
+  --accent-color: #F9A825;
+  --background-color: #FFFAF0;
+  --text-color: #333333;
+  background-color: var(--background-color);
+}
+
+
+
+.bg-primary {
+  background-color: var(--primary-color);
+}
+
+.color-primary {
+  color: #1A365D;
+
+}
+
+.bg-secondary {
+  background-color: var(--secondary-color);
+}
+
+.color-secondary {
+  color: var(--secondary-color);
+}
+
+.color-accent {
+  color: var(--accent-color);
+}
+
+.color-background {
+  background-color: var(--background-color);
+}
+
+.color-text {
+  color: var(--text-color);
+}
+
+/*Fonturi pentru citate*/
+
+.libre-regular {
+  font-family: "Libre Baskerville", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.libre-bold {
+  font-family: "Libre Baskerville", serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.libre-italic {
+  font-family: "Libre Baskerville", serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+/*fonturi pentru platforma*/
+
+.montserrat-font {
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/*fonturi pentru titluri*/
+.poppins-regular {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.poppins-bold {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.poppins-thin {
+  font-family: "Poppins", sans-serif;
+  font-weight: 200;
+  font-style: normal;
+}
+
+/*animația de încărcare*/
+@keyframes loaderAnimation {
+  to {
+    background-position: 300% 0;
+  }
+}
+
+.custom-loader {
+  --s: 10px;
+  --g: 5px;
+  height: calc(var(--s) + var(--g));
+  aspect-ratio: 3;
+  background:
+    radial-gradient(calc(var(--s)/1.414) at calc(50% - 0.1*var(--s)) calc(50% - 0.2*var(--s)), transparent 5%, transparent 60%, #111 98%),
+    linear-gradient(#4ECDC4 0 0) no-repeat white;
+  background-size: calc(100%/3) 100%;
+  background-position: 0 0;
+  mask: radial-gradient(calc(var(--s)/2), black calc(100% - 1px), transparent) 0 / calc(100%/3) 100%;
+  animation: loaderAnimation steps(3) 1.5s infinite;
+}
